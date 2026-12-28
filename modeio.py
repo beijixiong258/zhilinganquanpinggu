@@ -5,7 +5,7 @@ from urllib.request import Request, HTTPRedirectHandler, build_opener
 
 from cys2.weights import UserError
 
-ORIGINS = {"cn": "https://112.74.87.169", "hk": "https://api-hk.modeio.net"}
+ORIGIN = "https://112.74.87.169"
 PATH = "/v1/safety/instruction"
 ERRORS = {
     400: "指令格式不符合平台要求。",
@@ -24,10 +24,10 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
-def assess(query, key, site):
+def assess(query, key):
     if not key:
         raise UserError("请在设置中填写 ModeIO API Key。")
-    request = Request(ORIGINS[site] + PATH,
+    request = Request(ORIGIN + PATH,
                       data=json.dumps({"query": query}, ensure_ascii=False).encode("utf-8"),
                       headers={"Authorization": "Bearer " + key, "Content-Type": "application/json",
                                "Accept": "application/json", "Accept-Language": "zh-CN"},
@@ -39,7 +39,7 @@ def assess(query, key, site):
         exc.close()
         raise UserError(ERRORS.get(exc.code, f"平台返回 HTTP {exc.code}，请检查服务状态。")) from None
     except (TimeoutError, URLError, OSError):
-        raise UserError("未能取得平台响应，请检查网络和站点。本次未自动重试。") from None
+        raise UserError("未能取得平台响应，请检查网络连接。本次未自动重试。") from None
     except ValueError:
         raise UserError("平台没有返回有效的 JSON。") from None
     if not (isinstance(body, dict) and body.get("status") == "ok"

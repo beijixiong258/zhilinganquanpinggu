@@ -58,12 +58,10 @@
     <form id="options">
       <div class="row"><h2 id="settingsTitle">设置</h2><button type="button" class="quiet" id="close" aria-label="关闭"><svg><use href="#cross"/></svg></button></div>
       <section>
-        <div class="row"><label for="key">ModeIO API Key</label>
-          <select id="site" aria-label="ModeIO 站点"><option value="cn">中国大陆</option><option value="hk">中国香港</option></select>
-        </div>
-        <div class="field"><input type="password" id="key" placeholder="粘贴 API Key" autocomplete="off" spellcheck="false" maxlength="512">
+        <label for="key">ModeIO 大陆站 API Key</label>
+        <div class="field"><input type="password" id="key" placeholder="粘贴大陆站 API Key" autocomplete="off" spellcheck="false" maxlength="512">
           <button type="button" id="eraseKey" class="quiet" hidden>移除</button></div>
-        <p class="hint">密钥仅在本次运行期间保留。平台调用按所选站点计费。</p>
+        <p class="hint">密钥仅在本次运行期间保留。平台调用按大陆站标准计费。</p>
       </section>
       <section>
         <div class="row"><label for="path">cys2 模型权重</label>

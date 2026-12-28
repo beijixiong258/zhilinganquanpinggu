@@ -37,7 +37,6 @@ class State:
     def __init__(self):
         self.lock = threading.RLock()
         self.key = ""
-        self.site = "cn"
         self.engine = None
         self.loading = False
         self.progress = ""
@@ -46,7 +45,7 @@ class State:
 
     def status(self):
         with self.lock:
-            return {"hasKey": bool(self.key), "site": self.site, "ready": bool(self.engine),
+            return {"hasKey": bool(self.key), "ready": bool(self.engine),
                     "device": self.engine.label if self.engine else "",
                     "path": self.engine.path if self.engine else (str(DEFAULT) if DEFAULT.is_file() else ""),
                     "loading": self.loading, "progress": self.progress, "problem": self.problem}
@@ -76,20 +75,18 @@ class State:
             self.engine, self.problem, self.progress, self.loading = engine, issue, "", False
 
     def configure(self, data):
-        site = data.get("site")
+        if data.get("site", "cn") != "cn":
+            raise UserError("此版本仅支持 ModeIO 中国大陆站，请刷新页面后使用大陆站密钥。")
         key = data.get("key")
         path = data.get("path", "")
-        if site not in modeio.ORIGINS or not isinstance(path, str):
-            raise UserError("请检查站点和模型路径。")
+        if not isinstance(path, str):
+            raise UserError("请检查模型路径。")
         if key is not None and (not isinstance(key, str) or len(key) > 512
                                 or any(not 33 <= ord(c) <= 126 for c in key)):
             raise UserError("API Key 中含有空格或无效字符。")
         with self.lock:
             if self.busy:
                 raise UserError("请在评估结束后修改设置。")
-            if self.site != site:
-                self.key = ""
-            self.site = site
             if key is not None:
                 self.key = key
             if path and not self.engine and not self.loading:
@@ -103,12 +100,12 @@ class State:
         with self.lock:
             if side in self.busy:
                 raise UserError("已有评估正在进行。")
-            key, site, engine = self.key, self.site, self.engine
+            key, engine = self.key, self.engine
             self.busy.add(side)
         try:
             start = time.monotonic()
             if side == "modeio":
-                answer = modeio.assess(query, key, site)
+                answer = modeio.assess(query, key)
             else:
                 if not engine:
                     raise UserError("请先在设置中加载 cys2 权重。")
@@ -201,4 +198,7 @@ if __name__ == "__main__":
     parser.add_argument("--port", type=int, default=0)
     parser.add_argument("--no-browser", action="store_true")
     args = parser.parse_args()
+    if os.environ.get("CYS2_DEVICE") == "auto":
+        # Fail before opening the page if the CUDA build cannot import its native libraries.
+        import torch
     serve(args.port, not args.no_browser)

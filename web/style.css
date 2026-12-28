@@ -1,12 +1,12 @@
 *{box-sizing:border-box}
 :root{color-scheme:light;--ink:#192d36;--muted:#65767e;--border:#dce5e6;--green:#0c7369;--bg:#f5f8f8;font:15px/1.6 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg)}
 body{margin:0;min-height:100vh;background:linear-gradient(155deg,#eff6f5,transparent 46%);padding-bottom:86px}
-button,input,textarea,select{font:inherit;color:inherit}
-button,select,a{cursor:pointer}
-button,select{background:white;border:1px solid var(--border);border-radius:9px;min-height:37px;padding:0 15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;font-size:14px;font-weight:500;transition:background .16s,border-color .16s,color .16s}
-button:hover:not(:disabled),select:hover{background:#f0f6f5;border-color:#aec8c4}
+button,input,textarea{font:inherit;color:inherit}
+button,a{cursor:pointer}
+button{background:white;border:1px solid var(--border);border-radius:9px;min-height:37px;padding:0 15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;font-size:14px;font-weight:500;transition:background .16s,border-color .16s,color .16s}
+button:hover:not(:disabled){background:#f0f6f5;border-color:#aec8c4}
 button:disabled{opacity:.55;cursor:default}
-button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #84c8bb;outline-offset:3px}
+button:focus-visible,a:focus-visible{outline:3px solid #84c8bb;outline-offset:3px}
 input,textarea{outline:none}
 svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .symbols{position:absolute;width:0;height:0;overflow:hidden}
@@ -82,7 +82,6 @@ dialog::backdrop{background:#10262f52;backdrop-filter:blur(4px)}
 #options h2{font-size:20px}
 #options section{border-top:1px solid #e7eded;margin-top:18px;padding-top:20px}
 #options label{font-size:14px}
-#site{font-size:13px;color:#4a636c;min-height:30px;padding:0 6px}
 .field{margin:12px 0 8px;gap:7px}
 .field input{min-width:0;flex:1;border:1px solid #cfdbdf;border-radius:9px;padding:0 12px;height:42px;font-size:14px}
 .field input:focus{border-color:#5b9f93;box-shadow:0 0 0 3px #16877311}

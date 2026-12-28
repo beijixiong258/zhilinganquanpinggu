@@ -104,9 +104,8 @@ function openSettings(focus) {
   download = false;
   editingKey = false;
   $("key").value = "";
-  $("key").placeholder = state.hasKey ? "已设置，留空保持不变" : "粘贴 API Key";
+  $("key").placeholder = state.hasKey ? "已设置，留空保持不变" : "粘贴大陆站 API Key";
   $("eraseKey").hidden = !state.hasKey;
-  $("site").value = state.site || "cn";
   $("path").value = state.path || "";
   message("formError");
   refreshDialog();
@@ -116,10 +115,10 @@ function openSettings(focus) {
 $("settingsBtn").onclick = () => openSettings();
 $("close").onclick = $("cancel").onclick = () => $("settings").close();
 $("settings").addEventListener("close", () => { $("key").value = ""; });
-$("site").onchange = $("eraseKey").onclick = () => {
+$("eraseKey").onclick = () => {
   editingKey = true;
   $("key").value = "";
-  $("key").placeholder = "粘贴当前站点的 API Key";
+  $("key").placeholder = "粘贴大陆站 API Key";
   $("eraseKey").hidden = true;
   $("key").focus();
 };
@@ -148,7 +147,7 @@ $("options").onsubmit = async e => {
   try {
     const key = $("key").value.trim();
     const path = state.ready || state.loading ? "" : download ? "github" : $("path").value.trim();
-    update(await request("settings", {site:$("site").value, key:key || (editingKey ? "" : null), path}));
+    update(await request("settings", {key:key || (editingKey ? "" : null), path}));
     $("settings").close();
     message("notice");
   } catch (err) { message("formError", err.message); }
@@ -259,12 +258,12 @@ $("entry").onsubmit = async e => {
       $("summary").className = match ? "match" : "different";
       message("summary",match ? "两侧安全结论一致" : "两侧安全结论不同，请对照理由和证据。");
     }
-  } finally { lock(false); }
+  } finally { lock(false); await poll(); }
 };
 async function init() {
   await poll();
   if (state.path && !state.ready && !state.loading && !state.problem) {
-    try { update(await request("settings",{site:state.site,path:state.path})); }
+    try { update(await request("settings",{path:state.path})); }
     catch (err) { message("notice",err.message); }
   }
 }
