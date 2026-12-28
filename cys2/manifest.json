@@ -1,0 +1,33 @@
+{
+  "name": "cys2",
+  "status": "development",
+  "weights": [
+    "model.safetensors"
+  ],
+  "networks": 1,
+  "parameters": 2516756480,
+  "generations_per_request": 1,
+  "files": {
+    "chat_template.jinja": "bc1f78ef8a86b6bdf64a056cf89dd0ac506db4f198ab363d85168e2500ab44dd",
+    "config.json": "67ce1867874b3406626e21321ba931a88476568c3167c13ebbcabacef5426f48",
+    "special_tokens_map.json": "82d96d7a9e6ced037f12394b7ea6a5b02e6ca87e0d11edaa8d60d9be857ce7db",
+    "tokenizer.json": "3e065a558a034185fe299917b398685c1facd0169a9eea1e629eb30c171fed81",
+    "tokenizer_config.json": "e9b1064649e771d7a8e15637c68b2d2749724877ba3648bd74a4ece31c26303b"
+  },
+  "sha256": "c16a57bdf9a5f6b67c4d3fb0b1b421cd327e44f2d26c8e8bdec8536f59481cfd",
+  "size": 5033557128,
+  "parts": [
+    {
+      "name": "model.safetensors.part01",
+      "size": 1677721600
+    },
+    {
+      "name": "model.safetensors.part02",
+      "size": 1677721600
+    },
+    {
+      "name": "model.safetensors.part03",
+      "size": 1678113928
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+/.venv/
+/weights/
+*.safetensors*
+*.bin
+*.pt
+__pycache__/
+*.pyc
+.env*
+*.log
+*.tmp
+*.tar
+*.zip
+.idea/
+.vscode/
+.DS_Store
